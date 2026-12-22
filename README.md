@@ -2,9 +2,7 @@
 
 A minimal, offline-first, ad-free educational Flutter word game featuring **5 playable Word Rain levels** (`Fruits`, `Animals`, `Vegetables`, `Colors`, and `Kitchen Items`).
 
-> **License Status:** Pending explicit maintainer approval for **Apache License 2.0** (no `LICENSE` file is committed yet). Any license eventually approved applies **strictly** to the files inside this community edition repository — never to the separate private **Word Sky Rush** commercial application, its full level catalogs, artwork, or trademarks.
->
-> **Visibility:** Kept **PRIVATE** until explicit maintainer approval.
+> **License:** Licensed under the [Apache License 2.0](LICENSE) (see [NOTICE](NOTICE)). This license applies **strictly** to the sanitized 5-level community edition in this repository — never to the separate private **Word Sky Rush** commercial application, its full level catalogs, artwork, or trademarks.
 
 ---
 

@@ -1,0 +1,30 @@
+WordSky Community Edition
+Copyright 2026 ommaurya638
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use these files except in compliance with the License.
+You may obtain a copy of the License at
+
+    http://www.apache.org/licenses/LICENSE-2.0
+
+SCOPE AND EXCLUSIONS
+This license applies strictly to the sanitized 5-level WordSky Community
+Edition contained in this repository (ommaurya638/wordsky-community-edition).
+
+It does NOT grant any license, trademark, or other rights to:
+- The separate private commercial "Word Sky Rush" application or its
+  repository (ommaurya638/englishchatconnect).
+- The separate private archive repository (ommaurya638/wordsky-open-engine).
+- Word Tower code, physics, levels, audio, or assets.
+- Commercial Word Rain levels beyond Level 5, expanded vocabulary catalogs,
+  extra arcade modes, trophies, power-ups, or commercial raster artwork.
+- Trade names, trademarks, product names, logos, or Google Play identities
+  belonging to the author (including "Word Sky Rush").
+
+THIRD-PARTY NOTICES
+Third-party and separately dedicated assets retain their original licenses:
+- assets/fonts/Nunito.ttf — SIL Open Font License 1.1
+  (see assets/fonts/OFL-Nunito.txt).
+- assets/audio/sky_garden.ogg and assets/audio/sky_garden.m4a — CC0 1.0
+  Universal (see docs/WORD_SKY_RUSH_MUSIC.txt).
+- Dependencies listed in pubspec.lock — their respective open-source licenses.
