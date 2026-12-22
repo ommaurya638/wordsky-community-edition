@@ -1,0 +1,47 @@
+name: wordsky_community_edition
+description: "WordSky Community Edition — minimal offline open-source Flutter educational word game featuring 5 playable Word Rain levels."
+publish_to: 'none'
+
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.13.2
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  # State Management
+  flutter_riverpod: ^2.6.1
+
+  # Declarative Routing
+  go_router: ^14.8.0
+
+  # Local Progress Persistence
+  shared_preferences: ^2.5.2
+
+  # Offline Audio Playback
+  audioplayers: ^6.1.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true
+
+  assets:
+    - assets/audio/
+    - assets/fonts/OFL-Nunito.txt
+    - docs/PRIVACY_POLICY.md
+    - docs/TERMS_OF_USE.md
+    - docs/THIRD_PARTY_LICENSES.md
+    - docs/WORD_SKY_RUSH_MUSIC.txt
+    - docs/SUPPORT.md
+
+  fonts:
+    - family: Nunito
+      fonts:
+        - asset: assets/fonts/Nunito.ttf

@@ -1,0 +1,30 @@
+﻿SKY GARDEN — WORD SKY RUSH GAMEPLAY MUSIC
+
+Origin and rights
+This instrumental composition and its recording were created specifically for
+Word Sky Rush. Both are offered under CC0 1.0 Universal, to the extent any rights
+subsist. Commercial app bundling, distribution and modification are permitted.
+The piece contains no imported recordings, samples, loops or melodies. This
+dedication applies only to Sky Garden, including its composition and audio
+render, and does not change the licensing of any existing game asset.
+https://creativecommons.org/publicdomain/zero/1.0/
+
+Arrangement and rendering
+Sky Garden has 40 bars at 84 BPM in 4/4. Five variations combine a lightly
+detuned modal piano, a synthesized kalimba and a slowly layered harmonic bed.
+The generator uses a fixed seed for subtle timing and velocity variations.
+Stereo reflections and instrument tails wrap around the end of the buffer.
+
+The Android file is assets/audio/sky_garden.ogg. It is stereo Ogg Vorbis at
+32 kHz, with a decoded duration of 114.286 seconds. Other targets select
+assets/audio/sky_garden.m4a, an AAC render of the same master. To regenerate both, run
+python tool/compose_word_sky_rush_music.py in a local environment with NumPy and
+imageio-ffmpeg. These are authoring tools. The app ships the resulting file and
+plays it offline through its existing audioplayers dependency.
+
+Playback
+Music uses an 18% player volume after a short fade-in. The same player resumes
+from its previous position after pause and between consecutive levels. Android
+music uses media focus with game usage. Sound effects have a separate player
+and setting and use the original recordings. Their mixer gain is 87.5% to
+reserve peak headroom when a sound and the soundtrack play together.

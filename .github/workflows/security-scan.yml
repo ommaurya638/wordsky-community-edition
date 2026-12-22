@@ -1,0 +1,61 @@
+name: Security Scan (TruffleHog)
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  trufflehog:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Install & verify official TruffleHog release
+        env:
+          TH_VERSION: "3.100.2"
+        run: |
+          set -euo pipefail
+          ARCH="linux_amd64"
+          TARBALL="trufflehog_${TH_VERSION}_${ARCH}.tar.gz"
+          CHECKSUMS="trufflehog_${TH_VERSION}_checksums.txt"
+          BASE_URL="https://github.com/trufflesecurity/trufflehog/releases/download/v${TH_VERSION}"
+          WORKDIR="$(mktemp -d)"
+          trap 'rm -rf "$WORKDIR"' EXIT
+
+          curl -fsSL "${BASE_URL}/${TARBALL}" -o "${WORKDIR}/${TARBALL}"
+          curl -fsSL "${BASE_URL}/${CHECKSUMS}" -o "${WORKDIR}/${CHECKSUMS}"
+          (cd "$WORKDIR" && grep " ${TARBALL}$" "$CHECKSUMS" | sha256sum -c -)
+
+          tar -xzf "${WORKDIR}/${TARBALL}" -C "$WORKDIR" trufflehog
+          install -m 0755 "${WORKDIR}/trufflehog" /usr/local/bin/trufflehog
+          trufflehog --version
+
+      - name: TruffleHog Git history scan (offline, no-verification, redacted)
+        run: |
+          set -euo pipefail
+          trufflehog git "file://$(pwd)" \
+            --no-verification \
+            --no-update \
+            --fail \
+            --json | jq -c 'del(.Raw, .RawV2, .Redacted) | {DetectorName, Verified, SourceMetadata}'
+
+      - name: TruffleHog filesystem scan (offline, no-verification, redacted)
+        run: |
+          set -euo pipefail
+          EXCLUDE="$(mktemp)"
+          trap 'rm -f "$EXCLUDE"' EXIT
+          printf '%s\n' '(^|/)\.git(/|$)' > "$EXCLUDE"
+          trufflehog filesystem . \
+            --no-verification \
+            --no-update \
+            --exclude-paths="$EXCLUDE" \
+            --fail \
+            --json | jq -c 'del(.Raw, .RawV2, .Redacted) | {DetectorName, Verified, SourceMetadata}'
